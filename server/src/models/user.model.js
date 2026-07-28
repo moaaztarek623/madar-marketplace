@@ -1,0 +1,46 @@
+const mongoose = require("mongoose");
+const validator = require("validator");
+const userRoles = require("../utils/userRoles.utils");
+
+const userSchema = new mongoose.Schema(
+    {
+        firstName: {
+            type: String,
+            required: true
+        },
+
+        lastName: {
+            type: String,
+            required: true
+        },
+
+        email: {
+            type: String,
+            required: true,
+            unique: true,
+            validate: [validator.isEmail, "Please provide a valid email address"]
+        },
+
+        password: {
+            type: String,
+            required: true
+        },
+        
+        token: {
+            type: String,
+        },
+
+        role: {
+            type: String,
+            default: userRoles.USER,
+            enum: [userRoles.USER, userRoles.ADMIN, userRoles.SELLER]
+        },
+    },
+    {
+        timestamps: true,
+    }
+);
+
+const User = mongoose.model("User", userSchema);
+
+module.exports = User;
