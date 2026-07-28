@@ -16,9 +16,14 @@ const categorySchema = new mongoose.Schema(
       lowercase: true,
     },
 
-    image: {
+    icon: {
       type: String,
       default: "",
+    },
+
+    productsCount: {
+      type: Number,
+      default: 0,
     },
 
     parentCategory: {
@@ -31,6 +36,7 @@ const categorySchema = new mongoose.Schema(
       type: Boolean,
       default: true,
     },
+
   }
 );
 
