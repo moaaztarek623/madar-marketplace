@@ -1,0 +1,44 @@
+const MongoDBStore = require('connect-mongodb-session')(session);
+
+const store = new MongoDBStore({
+  uri: env.MONGO_URI,
+  collection: 'sessions',
+});
+
+app.use(session({
+    secret: "your-secret-key",
+    resave: false,
+    saveUninitialized: true,
+    store,
+    cookie: { secure: false } // Set to true if using HTTPS
+}));
+
+const fakeUser = {
+    email: "testuser",
+    password: "password123"
+};
+
+const isAuth = (req, res, next) => {
+    if (req.session.isAuth) {
+        next();
+    }else {
+        return res.status(401).json({msg: "Unauthorized"});
+    }
+};
+
+app.post("/api/login", async (req, res) => {
+    // assume the infor is right!
+    const { email, password } = req.body;
+    
+    if (email === fakeUser.email && password === fakeUser.password) {
+        req.session.isAuth = true;
+        req.session.user = { email: fakeUser.email };
+        res.status(200).json({msg: "Login successful"});
+    }else {
+        return res.status(401).json({msg: "Invalid credentials"});
+    }
+});
+
+app.get("/dashboard", isAuth, (req, res) => {
+    res.status(200).json({msg: "Welcome to the dashboard", user: req.session.user})
+});

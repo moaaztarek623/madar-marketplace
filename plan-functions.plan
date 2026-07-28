@@ -1,0 +1,12 @@
+1- getCategoryProducts()
+_GET /categories/:id/products
+
+
+2- toggleCategoryStatus()
+_PATCH  /categories/:id/status
+
+3- searchCategories()
+_GET    /categories/search
+
+4- getPopularCategories()
+_GET    /categories/popular
