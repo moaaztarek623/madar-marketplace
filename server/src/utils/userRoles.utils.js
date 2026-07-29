@@ -1,7 +1,7 @@
 const userRoles = {
     USER: "USER",
-    SELLER: "SELLER",
-    ADMIN: "ADMIN"
+    ADMIN: "ADMIN",
+    MANAGER: "MANAGER"
 };
 
 module.exports = userRoles;

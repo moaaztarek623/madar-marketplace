@@ -4,7 +4,7 @@ const MESSAGES = {
     LOGIN_SUCCESS: "Logged in successfully.",
     LOGOUT_SUCCESS: "Logged out successfully.",
 
-    INVALID_CREDENTIALS: "Invalid email or password.",
+    INVALID_INFO: "Invalid email or password.",
     TOKEN_REQUIRED: "Authentication token is required.",
     INVALID_TOKEN: "Invalid or expired token.",
     UNAUTHORIZED: "Unauthorized.",

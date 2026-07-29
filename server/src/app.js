@@ -3,6 +3,7 @@ const session = require("express-session");
 const reqState = require("./constants/reqState.constants.js");
 const { rateLimit, MINUTE } = require("express-rate-limit");
 const categoryRouter = require("./routes/category.route.js");
+const userRouter = require("./routes/user.route.js");
 
 const app = express();
 
@@ -15,6 +16,7 @@ const limiter = rateLimit({
 app.use(express.json({ limit: '40kb' }));
 app.use("/", limiter);
 
+app.use("/api/user", userRouter);
 app.use("/api/category", categoryRouter);
 
 app.all('{*splat}', (req, res) => {

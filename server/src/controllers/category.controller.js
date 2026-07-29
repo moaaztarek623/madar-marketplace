@@ -3,6 +3,7 @@ const Category = require("../models/category.model.js");
 const reqState = require("../constants/reqState.constants.js");
 const MESSAGES = require("../constants/messages.constants.js");
 const getLimits = require("../utils/sortLimit.utils.js");
+const validateUpdateApiUtils = require("../utils/validateUpdateApi.utils.js");
 
 const getCategories = asyncWrapper ( 
     async (req, res) => {
@@ -39,8 +40,18 @@ const createCategory = asyncWrapper (
 const editCategory = asyncWrapper (
     async (req, res) => {
         const categoryId = req.params.id;
+        const updates = req.body;
 
-        const category = await Category.updateOne({ _id: categoryId }, { $set: { ...req.body } })
+        const currentCategory = await Category.findById(categoryId);
+
+        const h = validateUpdateApiUtils(currentCategory, updates);
+
+        if (!h) {
+            return res.status(400).json({ status: reqState.ALREADY_EXISTS });
+        }
+
+        await Category.updateOne({ _id: categoryId }, { $set: { ...req.body } });
+
         const categoryAfterUpdate = await Category.findById(categoryId);
         
         res.status(201).json({ status: reqState.SUCCESS, msg: MESSAGES.CATEGORY.UPDATED, data: categoryAfterUpdate });
