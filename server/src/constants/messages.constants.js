@@ -14,7 +14,13 @@ const MESSAGES = {
   USER: {
     NOT_FOUND: "User not found.",
     UPDATED: "Profile updated successfully.",
-    DELETED: "User deleted successfully."
+    DELETED: "User deleted successfully.",
+    PASSWORD_CHANGED: "Password changed successfully.",
+    ACCOUNT_DELETED: "Account deleted successfully.",
+    BANNED: "User banned successfully.",
+    UNBANNED: "User unbanned successfully.",
+    AVATAR_RESET: "Avatar reset to default successfully.",
+    ALREADY_EXISTS: "Try with another email."
   },
 
   CATEGORY: {
