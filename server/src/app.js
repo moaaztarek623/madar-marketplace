@@ -5,6 +5,7 @@ const { rateLimit, MINUTE } = require("express-rate-limit");
 const categoryRouter = require("./routes/category.route.js");
 const userRouter = require("./routes/user.route.js");
 const cookieParser = require("cookie-parser");
+const seed = require("./config/seed.js");
 
 const app = express();
 
